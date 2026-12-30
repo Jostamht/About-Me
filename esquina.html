@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6dfbb">
+  <title>José Pablo Hurtado</title>
+  <meta name="description" content="Publicidad, marketing y diseño desde La Paz, Bolivia.">
+  <link rel="stylesheet" href="esquina.css">
+  <link rel="preload" href="assets/cuarto/lamina0.webp" as="image">
+  <script defer src="js/musica.js"></script>
+  <script defer src="js/stats.js"></script>
+  <script defer src="js/biblioteca.js"></script>
+  <script defer src="js/esquina.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="trazo" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+  <button type="button" id="hora" aria-label="Ver de noche">
+    <svg class="luna" width="25" height="25" viewBox="0 0 24 24" stroke="#2a1430" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></svg>
+    <svg class="sol" width="27" height="27" viewBox="0 0 26 26" stroke="#2a1430" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="13" r="5"/><path d="M13 2v3M13 21v3M2 13h3M21 13h3M5.200 5.200l2 2M18.800 18.800l2 2M5.200 20.800l2-2M18.800 7.200l2-2"/></svg>
+  </button>
+  <main>
+    <section class="inicio" id="inicio"><div class="ancho">
+      <div><h1>José Pablo<br>Hurtado</h1><p>Publicidad, marketing y diseño desde La Paz, Bolivia.</p></div>
+      <figure class="foto dibujado"><img src="assets/retrato.jpg" width="785" height="1100" alt="Retrato de José Pablo sonriendo, con lentes y polera negra"></figure>
+    </div></section>
+    <section class="stats" id="sobre-mi"><div class="ancho">
+      <h2>Mis stats</h2><p class="bajada">De la A a la E. Toca una para ver de dónde sale.</p>
+      <div class="ruedas"><figure class="rueda" data-rueda="yo"></figure><figure class="rueda" data-rueda="hobbies"></figure></div>
+    </div></section>
+    <section class="gustos" id="gustos" aria-label="Lo que me gusta"><div class="pegado">
+      <canvas id="cuarto" aria-hidden="true"></canvas>
+      <div class="ancho rotulo" id="rotulo"><h2>Lo que me gusta</h2><p class="bajada">Mi cuarto. Sigue bajando para entrar.</p></div>
+      <nav class="puntos" aria-label="Objetos del cuarto">
+        <a class="punto dibujado" href="#cine" style="--c:#5b8cff" hidden>Películas y series</a>
+        <a class="punto dibujado" href="#juegos" style="--c:#4fae72" hidden>Videojuegos</a>
+        <a class="punto dibujado" href="#musica" style="--c:#f0913c" hidden>Música</a>
+        <a class="punto dibujado" href="#libros" style="--c:#a272ea" hidden>Libros y mangas</a>
+      </nav>
+      <button type="button" class="boton" id="volver" hidden><svg width="20" height="18" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2L2 9l7 7M3 9h15"/></svg>Volver al cuarto</button>
+      <section class="ficha" id="ficha" aria-labelledby="ficha-titulo" hidden>
+        <h2 id="ficha-titulo" tabindex="-1"></h2><p id="ficha-tipo"></p><p id="ficha-nota"></p><div id="ficha-acciones"></div>
+        <div class="filtros" id="filtros"></div><div class="tira" id="tira"></div>
+      </section>
+      <div id="estantes"></div>
+    </div></section>
+    <section class="marcas-sec" id="trabajo"><div class="ancho">
+      <h2>Marcas que hice</h2><p class="bajada">Del nombre al logo, y del logo a todo lo demás.</p>
+      <div class="tres">
+        <article class="obra dibujado"><img src="assets/trabajo-libro.jpg" alt="Invitación con forma de libro morado de cuento" loading="lazy"><div><h3>.jotapg</h3><p>Invitaciones digitales de boda.</p></div></article>
+        <article class="obra dibujado"><img src="assets/negro-portada.jpg" alt="Logo de El Negro en crema sobre un patrón verde musgo" loading="lazy"><div><h3>El Negro</h3><p>Cocina hecha a mano en La Paz, desde el pan hasta la salsa.</p></div></article>
+        <article class="obra dibujado"><img src="assets/migaja-logos.jpg" alt="Seis propuestas de logo para Migaja" loading="lazy"><div><h3>Migaja</h3><p>Un nombre y seis caminos de logo.</p></div></article>
+      </div>
+    </div></section>
+  </main>
+</body>
+</html>

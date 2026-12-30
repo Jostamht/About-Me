@@ -1,0 +1,6 @@
+// node herramientas/fotografiar.js carpeta: saca cada capa en tres pasadas (color y dos de línea)
+const {chromium}=require(process.env.PW||'playwright-core'),fs=require('fs'),dir=process.argv[2],solo=process.argv[3];
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});fs.mkdirSync(dir,{recursive:true});
+await Promise.all([['color',3],['linea',3],['linea',8]].map(async([m,s])=>{const p=await b.newPage({viewport:{width:1600,height:1500}});p.on('pageerror',e=>console.log(m,e.message));await p.goto(`${process.env.URL||'http://127.0.0.1:8124/sitio/herramientas/capas.html'}?p=${m}&s=${s}`);await p.waitForSelector('body[data-listo]',{state:'attached'});
+const L=await p.evaluate(()=>lista());if(m==='color')fs.writeFileSync(dir+'/capas.json',JSON.stringify(L));
+for(let i=0;i<L.length;i++){if(solo&&!solo.split(',').includes(L[i].id))continue;const[w,h]=await p.evaluate(i=>mostrar(i),i);if(m==='color')await p.evaluate(()=>Promise.all([...document.querySelectorAll('image')].map(e=>{const i=new Image();i.src=e.getAttribute('href');return i.decode().catch(()=>console.error(i.src))})));await p.waitForTimeout(40);await p.screenshot({path:`${dir}/${L[i].id}-${m}${s}.png`,omitBackground:true,clip:{x:0,y:0,width:w,height:h}});}}));await b.close()})()
