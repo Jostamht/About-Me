@@ -1,0 +1,185 @@
+# Lo que se ve al agregar un título. Cada título se guarda como un archivo en contenido/.
+backend:
+  name: github
+  repo: Jostamht/About-Me
+  branch: main
+  auth_methods: [token]
+  commit_messages: { create: "Agrega {{slug}}", update: "Cambia {{slug}}", delete: "Quita {{slug}}" }
+site_url: https://jostamht.github.io/About-Me/
+media_folder: assets/tapas
+public_folder: assets/tapas
+slug: { encoding: ascii, clean_accents: true }
+output: { omit_empty_optional_fields: true }
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      # Cualquier foto se achica sola a una portada liviana
+      transformations: { raster_image: { format: webp, quality: 80, width: 600, height: 900 } }
+collections:
+  - name: videojuegos
+    label: Videojuegos
+    label_singular: Videojuego
+    icon: sports_esports
+    folder: contenido/videojuegos
+    identifier_field: titulo
+    slug: "{{titulo}}"
+    summary: "{{titulo}}"
+    bulk_edit: true
+    sortable_fields: { fields: [titulo, fecha, nota, anio], default: { field: fecha, direction: descending } }
+    view_filters:
+      - { label: Sin reseña, field: body, empty: true }
+      - { label: Pendientes, field: estado, pattern: Pendiente }
+    view_groups: [{ label: Nota, field: nota }, { label: Estado, field: estado }]
+    editor: { preview: false }
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - { name: portada, label: Portada, widget: image, required: false }
+      - { name: tipo, label: Tipo, widget: hidden, default: Videojuego }
+      - { name: nota, label: Nota, widget: select, options: [A, B, C, D, E], dropdown_threshold: 6, required: false }
+      - { name: frase, label: En una línea, widget: string, required: false }
+      - { name: body, label: Reseña, widget: markdown, required: false }
+      - { name: estado, label: Estado, widget: select, options: [Terminado, Jugando, Abandonado, Pendiente], default: Terminado }
+      - { name: fecha, label: Fecha, widget: datetime, format: YYYY-MM-DD, time_format: false, default: "{{now}}", required: false }
+      - { name: genero, label: Género, widget: select, multiple: true, options: [Aventura, Rol, Acción, Carreras, Terror, Plataformas, Estrategia, Puzles, Deportes, Pelea, Simulación], required: false }
+      - { name: plataforma, label: Plataforma, widget: select, options: [PC, PlayStation, Xbox, Nintendo, Celular], required: false }
+      - { name: horas, label: Horas, widget: number, required: false }
+      - { name: estudio, label: Estudio, widget: string, required: false }
+      - { name: anio, label: Año de salida, widget: number, required: false }
+      - { name: momento, label: Momento, widget: select, options: [De ahora, De siempre], required: false }
+      - name: rueda
+        label: Rueda de stats
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: Historia, label: Historia, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Jugabilidad, label: Jugabilidad, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Arte, label: Arte, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Música, label: Música, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Dificultad, label: Dificultad, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Rejugable, label: Rejugable, widget: select, options: [A, B, C, D, E], required: false }
+      - { name: spoilers, label: Parte con spoilers, widget: text, required: false }
+  - name: cine
+    label: Cine y series
+    label_singular: Película o serie
+    icon: movie
+    folder: contenido/cine
+    identifier_field: titulo
+    slug: "{{titulo}}"
+    summary: "{{titulo}}"
+    bulk_edit: true
+    sortable_fields: { fields: [titulo, fecha, nota, anio], default: { field: fecha, direction: descending } }
+    view_filters:
+      - { label: Sin reseña, field: body, empty: true }
+      - { label: Pendientes, field: estado, pattern: Pendiente }
+    view_groups: [{ label: Nota, field: nota }, { label: Estado, field: estado }]
+    editor: { preview: false }
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - { name: portada, label: Portada, widget: image, required: false }
+      - { name: tipo, label: Tipo, widget: select, options: [Película, Serie, Anime] }
+      - { name: nota, label: Nota, widget: select, options: [A, B, C, D, E], dropdown_threshold: 6, required: false }
+      - { name: frase, label: En una línea, widget: string, required: false }
+      - { name: body, label: Reseña, widget: markdown, required: false }
+      - { name: estado, label: Estado, widget: select, options: [Terminado, Viendo, Abandonado, Pendiente], default: Terminado }
+      - { name: fecha, label: Fecha, widget: datetime, format: YYYY-MM-DD, time_format: false, default: "{{now}}", required: false }
+      - { name: genero, label: Género, widget: select, multiple: true, options: [Acción, Aventura, Ciencia ficción, Comedia, Drama, Fantasía, Terror, Romance, Documental], required: false }
+      - { name: autor, label: Dirección, widget: string, required: false }
+      - { name: anio, label: Año de salida, widget: number, required: false }
+      - { name: momento, label: Momento, widget: select, options: [De ahora, De siempre], required: false }
+      - name: rueda
+        label: Rueda de stats
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: Historia, label: Historia, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Personajes, label: Personajes, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Imagen, label: Imagen, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Música, label: Música, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Ritmo, label: Ritmo, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Final, label: Final, widget: select, options: [A, B, C, D, E], required: false }
+      - { name: spoilers, label: Parte con spoilers, widget: text, required: false }
+  - name: libros
+    label: Libros y mangas
+    label_singular: Libro o manga
+    icon: menu_book
+    folder: contenido/libros
+    identifier_field: titulo
+    slug: "{{titulo}}"
+    summary: "{{titulo}}"
+    bulk_edit: true
+    sortable_fields: { fields: [titulo, fecha, nota, anio], default: { field: fecha, direction: descending } }
+    view_filters:
+      - { label: Sin reseña, field: body, empty: true }
+      - { label: Pendientes, field: estado, pattern: Pendiente }
+    view_groups: [{ label: Nota, field: nota }, { label: Estado, field: estado }]
+    editor: { preview: false }
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - { name: portada, label: Portada, widget: image, required: false }
+      - { name: tipo, label: Tipo, widget: select, options: [Libro, Manga] }
+      - { name: nota, label: Nota, widget: select, options: [A, B, C, D, E], dropdown_threshold: 6, required: false }
+      - { name: frase, label: En una línea, widget: string, required: false }
+      - { name: body, label: Reseña, widget: markdown, required: false }
+      - { name: estado, label: Estado, widget: select, options: [Terminado, Leyendo, Abandonado, Pendiente], default: Terminado }
+      - { name: fecha, label: Fecha, widget: datetime, format: YYYY-MM-DD, time_format: false, default: "{{now}}", required: false }
+      - { name: genero, label: Género, widget: select, multiple: true, options: [Acción, Aventura, Arte, Ciencia ficción, Drama, Fantasía, Historia, Deporte, Salud], required: false }
+      - { name: autor, label: Autor, widget: string, required: false }
+      - { name: anio, label: Año de salida, widget: number, required: false }
+      - { name: momento, label: Momento, widget: select, options: [De ahora, De siempre], required: false }
+      - name: rueda
+        label: Rueda de stats
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: Historia, label: Historia, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Personajes, label: Personajes, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Escritura, label: Escritura, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Dibujo, label: Dibujo, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Ritmo, label: Ritmo, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Final, label: Final, widget: select, options: [A, B, C, D, E], required: false }
+      - { name: spoilers, label: Parte con spoilers, widget: text, required: false }
+  - name: musica
+    label: Música
+    label_singular: Disco
+    icon: album
+    folder: contenido/musica
+    identifier_field: titulo
+    slug: "{{titulo}}"
+    summary: "{{titulo}}"
+    bulk_edit: true
+    sortable_fields: { fields: [titulo, fecha, nota, anio], default: { field: fecha, direction: descending } }
+    view_filters:
+      - { label: Sin reseña, field: body, empty: true }
+      - { label: Pendientes, field: estado, pattern: Pendiente }
+    view_groups: [{ label: Nota, field: nota }, { label: Estado, field: estado }]
+    editor: { preview: false }
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - { name: portada, label: Portada, widget: image, required: false }
+      - { name: tipo, label: Tipo, widget: select, options: [Disco, Canción] }
+      - { name: nota, label: Nota, widget: select, options: [A, B, C, D, E], dropdown_threshold: 6, required: false }
+      - { name: frase, label: En una línea, widget: string, required: false }
+      - { name: body, label: Reseña, widget: markdown, required: false }
+      - { name: estado, label: Estado, widget: select, options: [Escuchado, Pendiente], default: Escuchado }
+      - { name: fecha, label: Fecha, widget: datetime, format: YYYY-MM-DD, time_format: false, default: "{{now}}", required: false }
+      - { name: genero, label: Género, widget: select, multiple: true, options: [Rock, Pop, Hip hop, Electrónica, Jazz, Folklore, Clásica, Latina], required: false }
+      - { name: autor, label: Artista, widget: string, required: false }
+      - { name: anio, label: Año de salida, widget: number, required: false }
+      - { name: momento, label: Momento, widget: select, options: [De ahora, De siempre], required: false }
+      - name: rueda
+        label: Rueda de stats
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: Letras, label: Letras, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Melodía, label: Melodía, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Voz, label: Voz, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Ritmo, label: Ritmo, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Producción, label: Producción, widget: select, options: [A, B, C, D, E], required: false }
+          - { name: Repetible, label: Repetible, widget: select, options: [A, B, C, D, E], required: false }
+      - { name: spoilers, label: Parte con spoilers, widget: text, required: false }

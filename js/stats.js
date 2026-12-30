@@ -22,8 +22,7 @@ const RUEDAS = {
 };
 const letra = v => v >= 90 ? 'A' : v >= 70 ? 'B' : v >= 50 ? 'C' : v >= 30 ? 'D' : 'E';
 
-document.querySelectorAll('[data-rueda]').forEach(caja => {
-  const id = caja.dataset.rueda, { titulo, stats } = RUEDAS[id];
+function dibujarRueda(caja, id, { titulo, stats }) {
   const n = stats.length, R = 150;
   const punto = (i, r) => {
     const a = i / n * 2 * Math.PI - Math.PI / 2;
@@ -67,7 +66,7 @@ document.querySelectorAll('[data-rueda]').forEach(caja => {
   const grupos = [...caja.querySelectorAll('.stat')];
   const elegir = i => {
     grupos.forEach((g, k) => g.classList.toggle('activa', k === i));
-    nota.textContent = `${stats[i][0]}: ${stats[i][2]}`;
+    nota.textContent = `${stats[i][0]}: ${stats[i][2] || letra(stats[i][1])}`;
   };
   grupos.forEach((g, i) => {
     g.addEventListener('click', () => elegir(i));
@@ -77,4 +76,5 @@ document.querySelectorAll('[data-rueda]').forEach(caja => {
   elegir(0);
   // La forma se despliega una vez, cuando la rueda entra en pantalla
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { caja.classList.add('lista'); o.disconnect(); } }, { threshold: .35 }).observe(caja);
-});
+}
+document.querySelectorAll('[data-rueda]').forEach(caja => dibujarRueda(caja, caja.dataset.rueda, RUEDAS[caja.dataset.rueda]));

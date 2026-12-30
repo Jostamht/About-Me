@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7fcaa2">
+  <title>Biblioteca de José Pablo Hurtado</title>
+  <meta name="description" content="Las películas, libros, videojuegos y música de José Pablo Hurtado, con sus reseñas.">
+  <link rel="stylesheet" href="esquina.css">
+  <link rel="stylesheet" href="biblioteca.css">
+  <script defer src="js/stats.js"></script>
+  <script defer src="js/coleccion.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="trazo" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+  <button type="button" id="hora" aria-label="Ver de noche">
+    <svg class="luna" width="25" height="25" viewBox="0 0 24 24" stroke="#2a1430" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></svg>
+    <svg class="sol" width="27" height="27" viewBox="0 0 26 26" stroke="#2a1430" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="13" r="5"/><path d="M13 2v3M13 21v3M2 13h3M21 13h3M5.200 5.200l2 2M18.800 18.800l2 2M5.200 20.800l2-2M18.800 7.200l2-2"/></svg>
+  </button>
+  <header class="tope"><div class="ancho"><nav id="menu" aria-label="Bibliotecas"></nav></div></header>
+
+  <main id="lista">
+    <section class="cartel"><div class="ancho">
+      <div class="presenta"><h1 id="nombre" tabindex="-1">Biblioteca</h1><p id="cuantos"></p>
+        <div id="ultimo" hidden><h2>Lo último que terminé</h2><p class="juego" id="ultimo-titulo"></p><p id="ultimo-frase"></p><a class="boton" id="ultimo-enlace" href="#">Leer la reseña</a></div></div>
+      <a class="tele" id="tele" hidden>
+        <svg viewBox="0 0 560 400" aria-hidden="true"><defs><clipPath id="vidrio"><rect x="34" y="30" width="492" height="276" rx="4"/></clipPath><filter id="nube" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter></defs>
+          <g filter="url(#trazo)" stroke="#2a1430" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M-10 362H570" fill="none"/><path d="M236 318h88l6 26h-100Z" fill="#48374f"/><path d="M196 344h168l14 18H182Z" fill="#5b4763"/>
+            <rect x="20" y="16" width="520" height="304" rx="9" fill="#2c1f36"/>
+            <path d="M414 330h96l14 12v20H400v-20Z" fill="#fbf6ff"/><path d="M400 342h124" fill="none"/><circle cx="508" cy="352" r="4.500" fill="#4fd39a"/>
+            <path d="M62 332q-8 0-12 12l-7 20q-3 13 9 13 7 0 14-15h46q7 15 14 15 12 0 9-13l-7-20q-4-12-12-12Z" fill="#fbf6ff"/><circle cx="76" cy="352" r="6" fill="#2a1430"/><circle cx="102" cy="352" r="6" fill="#2a1430"/><circle cx="118" cy="342" r="3" fill="#f0913c" stroke-width="2.500"/>
+          </g>
+          <g clip-path="url(#vidrio)"><image id="tele-fondo" x="-20" y="-160" width="600" height="800" preserveAspectRatio="xMidYMid slice" filter="url(#nube)"/><rect x="34" y="30" width="492" height="276" fill="#2a1430" opacity=".22"/>
+            <image id="tele-tapa" x="186" y="42" width="188" height="251" preserveAspectRatio="xMidYMid slice"/><rect x="186" y="42" width="188" height="251" fill="none" stroke="#2a1430" stroke-width="4"/><path d="M60 306L190 30h54L114 306Z" fill="#fff" opacity=".09"/></g>
+        </svg><b id="tele-rotulo"></b></a>
+    </div></section>
+
+    <section class="ancho estante">
+      <form class="barra" id="barra" role="search">
+        <label class="busca"><span class="oculto">Buscar</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><input type="search" id="q" placeholder="Buscar por título, estudio o género" autocomplete="off"></label>
+        <button type="button" id="abre" aria-expanded="false" aria-controls="controles">Filtros</button>
+        <div id="controles">
+          <label>Ordenar por<select id="orden"><option value="fecha">Lo más reciente</option><option value="nota">Mejor nota</option><option value="titulo">Título</option><option value="anio">Año de salida</option></select></label>
+          <label>Género<select id="genero"></select></label>
+          <label>Plataforma<select id="plataforma"></select></label>
+          <label>Nota<select id="nota"></select></label>
+          <label class="marca"><input type="checkbox" id="resena">Con reseña</label>
+        </div>
+        <div class="vista" role="group" aria-label="Cómo verlos"><button type="button" data-vista="tapas" aria-pressed="true">Portadas</button><button type="button" data-vista="renglones" aria-pressed="false">Lista</button></div>
+      </form>
+      <div class="cuenta"><p id="cuenta" aria-live="polite"></p><button type="button" id="limpiar" hidden>Quitar filtros</button></div>
+      <div class="saltos" id="saltos" role="group" aria-label="Ir a"></div>
+      <div id="grupos"></div>
+    </section>
+  </main>
+
+  <main id="ficha" hidden>
+    <section class="cartel alto"><div class="ancho">
+      <a class="boton atras" id="atras" href="#">Volver</a>
+      <div class="tapa" id="f-tapa"></div>
+      <div class="datos"><h1 id="f-titulo" tabindex="-1"></h1><p id="f-datos"></p><div class="veredicto" id="f-veredicto"></div></div>
+    </div></section>
+    <div class="ancho cuerpo"><article><p class="frase" id="f-frase"></p><div id="f-texto"></div>
+      <details id="f-spoilers"><summary>Ver la parte con spoilers</summary><div></div></details></article>
+      <aside><figure class="rueda" id="f-rueda"></figure></aside></div>
+    <section class="ancho parecidos" id="parecidos"><h2></h2><ul class="tapas"></ul></section>
+    <nav class="ancho vecinos" id="vecinos" aria-label="Anterior y siguiente"></nav>
+  </main>
+</body>
+</html>
