@@ -1,0 +1,45 @@
+name: Agregar a mi biblioteca
+description: Suma o quita algo del cuarto. La página se actualiza sola en un par de minutos.
+title: "Biblioteca"
+body:
+  - type: dropdown
+    id: accion
+    attributes:
+      label: ¿Qué quieres hacer?
+      options: [Agregar o cambiar, Quitar]
+      default: 0
+    validations: { required: true }
+  - type: input
+    id: titulo
+    attributes:
+      label: Título
+      description: Si ya existe, se cambia. Para quitarlo, escribe el mismo título.
+    validations: { required: true }
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo
+      options: [Película, Serie, Anime, Libro, Manga, Videojuego, Música]
+    validations: { required: true }
+  - type: dropdown
+    id: momento
+    attributes:
+      label: Momento
+      options: [De ahora, De siempre]
+      default: 0
+    validations: { required: true }
+  - type: textarea
+    id: imagen
+    attributes:
+      label: Imagen
+      description: Pega o sube la portada aquí. Es opcional.
+  - type: input
+    id: nota
+    attributes:
+      label: Nota
+      description: Una línea sobre por qué te gusta. Es opcional.
+  - type: input
+    id: enlace
+    attributes:
+      label: Enlace
+      description: Es opcional. Empieza con https://

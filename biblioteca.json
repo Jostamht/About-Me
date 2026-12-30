@@ -1,0 +1,14 @@
+[
+  {"titulo": "Gurren Lagann", "tipo": "Anime", "momento": "De siempre", "imagen": "assets/biblioteca/gurren.jpg"},
+  {"titulo": "The Mandalorian", "tipo": "Serie", "momento": "De siempre", "imagen": "assets/biblioteca/mandalorian.jpg"},
+  {"titulo": "Iron Man", "tipo": "Película", "momento": "De siempre", "imagen": "assets/biblioteca/ironman.jpg"},
+  {"titulo": "Mob Psycho 100", "tipo": "Anime", "momento": "De ahora", "imagen": "assets/biblioteca/mob.jpg"},
+  {"titulo": "The Wonderfools", "tipo": "Serie", "momento": "De ahora", "imagen": "assets/biblioteca/wonderfools.jpg"},
+  {"titulo": "Spider-Man: Brand New Day", "tipo": "Película", "momento": "De ahora", "imagen": "assets/biblioteca/spiderman.jpg"},
+  {"titulo": "Historia de la belleza", "tipo": "Libro", "momento": "De siempre", "imagen": "assets/biblioteca/beauty.jpg"},
+  {"titulo": "The Boxer", "tipo": "Manga", "momento": "De siempre", "imagen": "assets/biblioteca/boxer.jpg"},
+  {"titulo": "Muscle Ladder", "tipo": "Libro", "momento": "De ahora", "imagen": "assets/biblioteca/muscle.jpg"},
+  {"titulo": "Hardcore Leveling Warrior", "tipo": "Manga", "momento": "De ahora", "imagen": "assets/biblioteca/hclw.jpg"},
+  {"titulo": "Death Stranding", "tipo": "Videojuego", "momento": "De siempre", "imagen": "assets/biblioteca/deathstranding.jpg"},
+  {"titulo": "Yakuza 3 Remastered", "tipo": "Videojuego", "momento": "De ahora", "imagen": "assets/biblioteca/yakuza.jpg"}
+]

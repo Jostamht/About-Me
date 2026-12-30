@@ -1,0 +1,32 @@
+name: Biblioteca
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+  pages: write
+concurrency: biblioteca
+jobs:
+  actualizar:
+    # Solo cuenta lo que envía el dueño del repositorio
+    if: github.event.issue.user.login == github.repository_owner && contains(github.event.issue.body, '### ¿Qué quieres hacer?')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUMERO: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet "pillow>=11,<13"
+      - run: python .github/scripts/biblioteca.py
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add biblioteca.json assets/biblioteca
+          git diff --cached --quiet || { git commit -m "Actualizar biblioteca (#$NUMERO)"; git pull --rebase; git push; }
+      # Un push hecho desde aquí no publica la página por sí solo
+      - run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - run: gh issue close "$NUMERO" --comment "Listo. La página se actualiza en un par de minutos."
+      - if: failure()
+        run: gh issue comment "$NUMERO" --body "No se pudo guardar. El detalle está en $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
