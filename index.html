@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b090a">
+  <meta name="theme-color" content="#0d0b26">
   <title>José Pablo Hurtado</title>
   <meta name="description" content="Publicidad, marketing y diseño desde La Paz, Bolivia. Mis stats, mi cuarto y mi trabajo.">
   <link rel="canonical" href="https://jostamht.github.io/About-Me/">
@@ -17,9 +17,9 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="José Pablo Hurtado, retrato sobre fondo rojo oscuro">
+  <meta property="og:image:alt" content="José Pablo Hurtado, su cuarto de noche, con tele, libros, consola y luces">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b090a'/%3E%3Cpath d='M16 4l10.4 6v12L16 28 5.6 22V10z' fill='%23ad1226' stroke='%23edb577' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0b26'/%3E%3Cpath d='M16 4l10.4 6v12L16 28 5.6 22V10z' fill='%237d4fd6' stroke='%23ff9d42' stroke-width='2.5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script defer src="js/musica.js"></script>
   <script defer src="js/stats.js"></script>
@@ -41,7 +41,7 @@
 
   <main id="main">
     <section id="inicio" class="intro">
-      <img class="retrato" src="assets/portrait.jpg" width="785" height="1100" alt="Retrato de José Pablo sonriendo, con lentes y polera negra sobre fondo rojo">
+      <img class="retrato" src="assets/retrato.jpg" width="785" height="1100" alt="Retrato de José Pablo sonriendo, con lentes y polera negra sobre fondo violeta">
       <div class="texto ancho">
         <h1>José Pablo<br>Hurtado</h1>
         <p class="grande">Publicidad, marketing y diseño desde La Paz, Bolivia.</p>
@@ -60,9 +60,14 @@
     </section>
 
     <section id="cuarto">
-      <div class="ancho titulo"><h2>Pasa a mi cuarto</h2><p class="grande">Aquí guardo lo que veo, leo, juego y escucho. Toca un objeto para abrirlo.</p></div>
+      <div class="ancho titulo"><h2>Pasa a mi cuarto</h2><p class="grande">Aquí guardo lo que veo, leo, juego y escucho. Toca un objeto para abrirlo. El cielo sigue tu hora.</p></div>
       <div class="escena" id="escena">
         <canvas aria-hidden="true"></canvas>
+        <div class="mandos" role="group" aria-label="Controles del cuarto">
+          <button type="button" id="luces" aria-pressed="true">Luces</button>
+          <button type="button" id="hora">Cambiar la hora</button>
+          <button type="button" id="tocar" aria-pressed="false">Tocar música</button>
+        </div>
         <!-- Cada enlace se coloca sobre su objeto; en el celular quedan debajo del cuarto -->
         <nav class="objetos" aria-label="Objetos del cuarto">
           <a href="#cine" data-objeto="cine">Películas y series</a>

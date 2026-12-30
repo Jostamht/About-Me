@@ -15,7 +15,7 @@ Solo funciona con la cuenta dueña del repositorio.
 | `index.html` | Los textos |
 | `js/stats.js` | Los números de las dos ruedas |
 | `biblioteca.json` | Películas, series, libros, mangas, juegos y música |
-| `js/cuarto.js` | El cuarto en 3D |
+| `js/cuarto.js` | El cuarto en 3D: muebles, luces y cielo según la hora |
 | `js/musica.js` | El bolero, tocado por el navegador |
 
 No hay nada que compilar. Para verla en tu computadora: `python3 -m http.server`.

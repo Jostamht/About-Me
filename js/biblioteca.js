@@ -32,6 +32,7 @@ const Biblioteca = (() => {
     const sala = SALAS[id];
     document.getElementById('biblioteca-titulo').textContent = sala.titulo;
     document.getElementById('reproductor').hidden = id !== 'musica';
+    dialogo.dataset.sala = id;
     filtros.replaceChildren(); estantes.replaceChildren();
     if (!dialogo.open) dialogo.showModal();
     dialogo.scrollTop = 0;
@@ -77,9 +78,11 @@ const Biblioteca = (() => {
   addEventListener('hashchange', ruta);
   ruta();
 
-  bolero.addEventListener('click', () => Musica.alternar());
+  const tocar = document.getElementById('tocar');
+  [bolero, tocar].forEach(b => b.addEventListener('click', () => Musica.alternar()));
   Musica.oyentes.estado = sonando => {
     bolero.textContent = sonando ? 'Parar' : 'Tocar';
+    tocar.setAttribute('aria-pressed', String(sonando));
     document.querySelector('.disco').classList.toggle('gira', sonando);
     window.Cuarto?.girar(sonando);
   };
