@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d0b26">
   <title>José Pablo Hurtado</title>
-  <meta name="description" content="Publicidad, marketing y diseño desde La Paz, Bolivia. Mis stats, mi cuarto y mi trabajo.">
+  <meta name="description" content="Publicidad, marketing y diseño desde La Paz, Bolivia. Entra a mi cuarto: mis stats, lo que veo, leo y juego, y mi trabajo.">
   <link rel="canonical" href="https://jostamht.github.io/About-Me/">
   <!-- Vista previa para WhatsApp y redes: URL absolutas y JPEG de 1200 x 630. -->
   <meta property="og:type" content="website">
@@ -21,35 +21,78 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0b26'/%3E%3Cpath d='M16 4l10.4 6v12L16 28 5.6 22V10z' fill='%237d4fd6' stroke='%23ff9d42' stroke-width='2.5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
+  <!-- Sin JavaScript o sin 3D se ve la versión en texto, que es el <main> de abajo -->
+  <script>document.documentElement.classList.add('en3d')</script>
+  <link rel="preload" href="js/three.js" as="script">
   <script defer src="js/musica.js"></script>
   <script defer src="js/stats.js"></script>
   <script defer src="js/biblioteca.js"></script>
+  <script defer src="js/altillo.js"></script>
   <script defer src="js/cuarto.js"></script>
 </head>
 <body>
-  <a class="saltar" href="#main">Saltar al contenido</a>
-  <header class="barra">
-    <a class="marca" href="#inicio" aria-label="José Pablo, volver al inicio">JP</a>
-    <nav aria-label="Navegación principal">
-      <a href="#stats">Stats</a>
-      <a href="#cuarto">Mi cuarto</a>
+  <button type="button" class="saltar" id="a-texto">Ver como página de texto</button>
+  <div id="cuarto3d">
+    <canvas aria-hidden="true"></canvas>
+    <div class="portada" id="portada">
+      <h1>José Pablo<br>Hurtado</h1>
+      <p class="grande">Publicidad, marketing y diseño desde La Paz, Bolivia.</p>
+      <button type="button" class="boton" id="entrar">Entrar a mi cuarto</button>
+    </div>
+    <div class="arriba">
+      <button type="button" class="boton" id="volver" hidden>Volver al cuarto</button>
+      <div class="mandos" role="group" aria-label="Controles del cuarto">
+        <button type="button" id="luces" aria-pressed="true">Luces</button>
+        <button type="button" id="hora" aria-label="Cambiar la hora">Hora</button>
+        <button type="button" id="tocar" aria-pressed="false">Música</button>
+      </div>
+    </div>
+    <!-- En pantallas anchas cada enlace se coloca sobre su objeto; en el celular forman una fila abajo -->
+    <nav class="objetos" id="objetos" aria-label="Lugares del cuarto">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#cine">Películas y series</a>
+      <a href="#libros">Libros y mangas</a>
+      <a href="#juegos">Videojuegos</a>
+      <a href="#musica">Música</a>
       <a href="#trabajo">Trabajo</a>
       <a href="#recorrido">Recorrido</a>
       <a href="#contacto">Contacto</a>
     </nav>
-  </header>
+    <p class="pista" id="pista">Arrastra para mirar. Toca el piso para caminar.</p>
+    <section class="ficha" id="ficha" aria-labelledby="ficha-titulo" hidden>
+      <div class="ficha-texto">
+        <h2 id="ficha-titulo" tabindex="-1"></h2>
+        <p id="ficha-tipo"></p>
+        <p id="ficha-nota"></p>
+        <div class="acciones" id="ficha-acciones"></div>
+      </div>
+      <div class="filtros" id="filtros"></div>
+      <div class="tira" id="tira"></div>
+    </section>
+  </div>
 
-  <main id="main">
+  <main id="texto">
+    <header class="barra">
+      <a class="marca" href="#inicio" aria-label="José Pablo, volver al inicio">JP</a>
+      <nav aria-label="Secciones">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#biblioteca">Biblioteca</a>
+        <a href="#trabajo">Trabajo</a>
+        <a href="#recorrido">Recorrido</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
     <section id="inicio" class="intro">
       <img class="retrato" src="assets/retrato.jpg" width="785" height="1100" alt="Retrato de José Pablo sonriendo, con lentes y polera negra sobre fondo violeta">
       <div class="texto ancho">
         <h1>José Pablo<br>Hurtado</h1>
         <p class="grande">Publicidad, marketing y diseño desde La Paz, Bolivia.</p>
-        <p class="acciones"><a class="boton" href="#cuarto">Entrar a mi cuarto</a><a class="boton linea" href="#trabajo">Ver mi trabajo</a></p>
+        <p class="acciones"><button class="boton" type="button" id="a3d" hidden>Entrar a mi cuarto</button><a class="boton linea" href="#trabajo">Ver mi trabajo</a></p>
       </div>
     </section>
 
-    <section id="stats">
+    <section id="sobre-mi">
       <div class="ancho">
         <div class="titulo"><h2>Mis stats</h2><p class="grande">De la A a la E. Toca una para ver de dónde sale.</p></div>
         <div class="ruedas">
@@ -59,31 +102,15 @@
       </div>
     </section>
 
-    <section id="cuarto">
-      <div class="ancho titulo"><h2>Pasa a mi cuarto</h2><p class="grande">Aquí guardo lo que veo, leo, juego y escucho. Toca un objeto para abrirlo. El cielo sigue tu hora.</p></div>
-      <div class="escena" id="escena">
-        <canvas aria-hidden="true"></canvas>
-        <div class="mandos" role="group" aria-label="Controles del cuarto">
-          <button type="button" id="luces" aria-pressed="true">Luces</button>
-          <button type="button" id="hora">Cambiar la hora</button>
-          <button type="button" id="tocar" aria-pressed="false">Tocar música</button>
-        </div>
-        <!-- Cada enlace se coloca sobre su objeto; en el celular quedan debajo del cuarto -->
-        <nav class="objetos" aria-label="Objetos del cuarto">
-          <a href="#cine" data-objeto="cine">Películas y series</a>
-          <a href="#libros" data-objeto="libros">Libros y mangas</a>
-          <a href="#juegos" data-objeto="juegos">Videojuegos</a>
-          <a href="#musica" data-objeto="musica">Música</a>
-          <a href="#trabajo" data-objeto="trabajo">Trabajo</a>
-        </nav>
-      </div>
+    <section id="biblioteca">
+      <div class="ancho"><h2>Mi biblioteca</h2><div id="estantes"></div></div>
     </section>
 
     <section id="trabajo">
       <div class="ancho">
         <div class="titulo"><h2>Marcas que hice</h2><p class="grande">Del nombre al logo, y del logo a todo lo demás.</p></div>
 
-        <article class="marca-caso">
+        <article class="marca-caso" data-marca="jotapg">
           <div class="cuento">
             <h3>.jotapg</h3>
             <p>Invitaciones digitales de boda. Los invitados las abren desde WhatsApp y confirman en un minuto.</p>
@@ -91,13 +118,13 @@
             <a class="boton" href="https://jotapg.pages.dev/" target="_blank" rel="noopener noreferrer">Visitar .jotapg</a>
           </div>
           <div class="muestras">
-            <a href="https://boutique-1-muestra.pages.dev/?g=0b9a8bca737dc05e" target="_blank" rel="noopener noreferrer"><img src="assets/trabajo-libro.jpg" width="600" height="1200" loading="lazy" alt="Invitación con forma de libro morado de cuento, sobre una mesa de madera"><b>Libro pop-up</b></a>
-            <a href="https://boutique-2-muestra.pages.dev/?g=e88813804bec193a" target="_blank" rel="noopener noreferrer"><img src="assets/trabajo-luciernaga.jpg" width="600" height="1200" loading="lazy" alt="Invitación con un jardín de flores de noche y los nombres de los novios al centro"><b>La luciérnaga</b></a>
-            <a href="https://boutique-3-muestra.pages.dev/?g=d0c37ab5de1c6acc" target="_blank" rel="noopener noreferrer"><img src="assets/trabajo-hilo.jpg" width="600" height="1200" loading="lazy" alt="Invitación de lino con flores, dos pájaros y un lazo azul bordado"><b>El hilo</b></a>
+            <a data-pieza="invitacion" href="https://boutique-1-muestra.pages.dev/?g=0b9a8bca737dc05e" target="_blank" rel="noopener noreferrer"><img src="assets/trabajo-libro.jpg" width="600" height="1200" loading="lazy" alt="Invitación con forma de libro morado de cuento, sobre una mesa de madera"><b>Libro pop-up</b></a>
+            <a data-pieza="invitacion" href="https://boutique-2-muestra.pages.dev/?g=e88813804bec193a" target="_blank" rel="noopener noreferrer"><img src="assets/trabajo-luciernaga.jpg" width="600" height="1200" loading="lazy" alt="Invitación con un jardín de flores de noche y los nombres de los novios al centro"><b>La luciérnaga</b></a>
+            <a data-pieza="invitacion" href="https://boutique-3-muestra.pages.dev/?g=d0c37ab5de1c6acc" target="_blank" rel="noopener noreferrer"><img src="assets/trabajo-hilo.jpg" width="600" height="1200" loading="lazy" alt="Invitación de lino con flores, dos pájaros y un lazo azul bordado"><b>El hilo</b></a>
           </div>
         </article>
 
-        <article class="marca-caso">
+        <article class="marca-caso" data-marca="negro">
           <div class="cuento">
             <h3>El Negro</h3>
             <p>Cocina hecha a mano en La Paz, desde el pan hasta la salsa.</p>
@@ -105,12 +132,12 @@
           </div>
           <div class="collage">
             <img src="assets/negro-portada.jpg" width="1200" height="675" loading="lazy" alt="Logo de El Negro en crema sobre un patrón verde musgo">
-            <img src="assets/negro-carta.jpg" width="1000" height="647" loading="lazy" alt="Carta de hamburguesas de El Negro">
+            <img src="assets/negro-carta.jpg" width="1000" height="693" loading="lazy" alt="Carta de hamburguesas de El Negro">
             <img src="assets/negro-llevar.jpg" width="1200" height="392" loading="lazy" alt="Caja, bolsa y stickers de El Negro">
           </div>
         </article>
 
-        <article class="marca-caso">
+        <article class="marca-caso" data-marca="migaja">
           <div class="cuento">
             <h3>Migaja</h3>
             <p>Un nombre y seis caminos de logo, con migas, mordiscos y palomas.</p>
@@ -143,15 +170,5 @@
       </div>
     </section>
   </main>
-
-  <dialog id="biblioteca" aria-labelledby="biblioteca-titulo">
-    <header><h2 id="biblioteca-titulo"></h2><button type="button" class="boton linea" id="cerrar">Volver al cuarto</button></header>
-    <div class="filtros" id="filtros" role="group" aria-label="Filtrar"></div>
-    <div id="reproductor" hidden>
-      <div class="disco" aria-hidden="true"></div>
-      <div><b>Bolero del cuarto</b><p>Pieza original en la menor, generada en vivo por la página.</p><button type="button" class="boton" id="bolero">Tocar</button></div>
-    </div>
-    <div id="estantes"></div>
-  </dialog>
 </body>
 </html>
