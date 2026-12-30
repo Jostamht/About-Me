@@ -92,7 +92,7 @@ window.Cuarto = null;
     const techo = new T.Group(); techo.position.set(.5, 3.15, -2.02); techo.rotation.order = 'ZXY'; techo.rotation.z = -Math.atan2(2.2, 2.8); techo.rotation.x = -.62; mundo.add(techo); // también se abre hacia quien mira
     const V = { x0: .98, x1: 2.4, z0: .26, z1: 1.55 };
     const trozo = (x0, x1, z0, z1) => caja(techo, x1 - x0, .12, z1 - z0, (x0 + x1) / 2, .06, (z0 + z1) / 2, lisa);
-    trozo(-6, V.x0, -.1, 6); trozo(V.x1, 4.6, -.1, 6); trozo(V.x0, V.x1, -.1, V.z0); trozo(V.x0, V.x1, V.z1, 6);
+    trozo(-6, V.x0, -1.2, 6); trozo(V.x1, 4.6, -1.2, 6); trozo(V.x0, V.x1, -1.2, V.z0); trozo(V.x0, V.x1, V.z1, 6);
     const mx = (V.x0 + V.x1) / 2, mz = (V.z0 + V.z1) / 2, an = V.x1 - V.x0, al = V.z1 - V.z0;
     const marco = grupo('cielo', 0, 0, 0); mundo.remove(marco); techo.add(marco);
     [[V.x0, mz, .08, al + .08], [V.x1, mz, .08, al + .08], [mx, V.z0, an, .08], [mx, V.z1, an, .08], [mx, mz, .035, al], [mx, mz, an, .035]].forEach(([x, z, w, d], i) => caja(marco, w, i < 4 ? .2 : .05, d, x, .04, z, i < 4 ? M.madera : M.madera2));
